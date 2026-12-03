@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>รายการสั่งซื้อ — Body Scent</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Page-specific styles for admin.html */
+    .page-title {
+      font-size: var(--text-2xl);
+      font-weight: 400;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line-soft);
+    }
+
+    #ordersTable {
+      width: 100%;
+      min-width: 52rem;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      text-align: left;
+    }
+
+    #ordersTable th,
+    #ordersTable td {
+      padding: 1rem 1.25rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    #ordersTable thead th {
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    #ordersTable tbody td {
+      color: var(--ink-soft);
+    }
+
+    #ordersTable tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    #ordersTable tbody td:first-child {
+      white-space: nowrap;
+    }
+
+    #ordersTable th:nth-child(5),
+    #ordersTable td:nth-child(5) {
+      text-align: right;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">Body Scent</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+
+        <div class="section-head">
+          <h1 class="page-title">รายการสั่งซื้อ</h1>
+          <hr class="rule">
+          <p class="lead">รายการล่าสุดอยู่ด้านบน</p>
+        </div>
+
+        <!-- script.js fills the tbody with data from the Google Sheet -->
+        <div class="table-wrap">
+          <table id="ordersTable">
+            <thead>
+              <tr>
+                <th scope="col">วันเวลา</th>
+                <th scope="col">ชื่อลูกค้า</th>
+                <th scope="col">เบอร์โทร/Line</th>
+                <th scope="col">รายการสินค้า</th>
+                <th scope="col">จำนวนเงินรวม</th>
+                <th scope="col">หมายเหตุ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <noscript><p>กรุณาเปิดใช้งาน JavaScript เพื่อดูรายการสั่งซื้อ</p></noscript>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
